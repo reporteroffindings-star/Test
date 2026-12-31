@@ -1,26 +1,205 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>For you, this New Year ❤️</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23f28ba8%22%20d%3D%22M16%2029S2%2020%202%2010a7%207%200%200%201%2014-2%207%207%200%200%201%2014%202c0%2010-14%2019-14%2019z%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0d0717;--wine:#4a0f2c;--plum:#2b1045;--rose:#f28ba8;--cream:#fff0e8;--gold:#f1c27d}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:linear-gradient(var(--night),var(--plum) 35%,var(--night) 65%,var(--wine));color:var(--cream);font:500 1.25rem/1.55 'Cormorant Garamond',serif;text-align:center}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+section{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:64px 22px}
+h1,h2{margin:0;max-width:18ch;font-weight:500;line-height:1.2;font-size:clamp(2rem,8vw,3.6rem)}
+.hand{font:400 clamp(1.8rem,7vw,2.8rem)/1.5 'Parisienne',cursive;color:var(--gold);white-space:pre-line;max-width:22ch;margin:0;min-height:3em}
+.btn{font:700 1.15rem 'Cormorant Garamond',serif;color:#2a0717;background:var(--rose);border:0;border-radius:40px;padding:14px 28px;box-shadow:0 0 28px #f28ba877;cursor:pointer;margin:6px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.env{width:260px;height:170px;border:0;padding:0;position:relative;background:#c4496c;border-radius:6px;cursor:pointer;animation:bob 2.5s ease-in-out infinite}
+.env i{position:absolute;inset:0 0 40%;background:#e06d8d;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s}
+.env::after{content:"♥";position:absolute;left:0;right:0;top:70px;font-size:40px;color:#5a0d28}
+.env.go i{transform:rotateX(180deg)}
+@keyframes bob{50%{transform:translateY(-9px)}}
+#letter{width:min(100%,560px);background:#fbeee2;color:#3d1425;padding:36px 26px;border-radius:4px;white-space:pre-wrap;text-align:left;font:400 1.35rem/1.8 'Parisienne',cursive;box-shadow:0 20px 60px #0009;min-height:60vh}
+#photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;width:min(100%,960px)}
+figure{margin:0;background:#fff8f2;color:#3d1425;padding:12px 12px 16px;transform:rotate(-2deg);transition:transform .3s;box-shadow:0 12px 30px #0008}
+figure:nth-child(even){transform:rotate(2deg)}
+figure:hover,figure:focus-within{transform:scale(1.04)}
+figure label{display:grid;place-items:center;aspect-ratio:1;background:#f3d3da;cursor:pointer;overflow:hidden}
+figure img{width:100%;height:100%;object-fit:cover}
+figcaption{font:400 1.5rem 'Parisienne',cursive}
+#heart{font-size:clamp(9rem,45vw,14rem);line-height:1;background:none;border:0;color:var(--rose);text-shadow:0 0 40px #f28ba8;cursor:pointer;transition:transform .15s}
+#heart:active{transform:scale(1.15)}
+#count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,520px)}
+#count b{display:block;font-size:clamp(2.4rem,12vw,4.5rem);color:var(--gold);font-variant-numeric:tabular-nums}
+#count b.tick{animation:tick .5s}
+@keyframes tick{from{opacity:.3;transform:translateY(-8px)}}
+dialog{background:var(--night);color:var(--cream);border:1px solid var(--rose);width:min(94vw,640px);text-align:center}
+dialog img{max-width:100%;max-height:65vh;animation:fade 1.2s}
+@keyframes fade{from{opacity:0;transform:scale(1.05)}}
+#player{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:8px;background:#000a;padding:6px 12px;border-radius:30px}
+#player button{background:none;border:0;color:var(--cream);width:32px;height:32px}
+#vol{width:80px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
 <body>
-<h3>Authorized CORS test</h3>
-<pre id="result">Waiting...</pre>
+<canvas id="sky" aria-hidden="true"></canvas>
 
+<section id="intro">
+  <h1>Before this year begins, I have something special for you...</h1>
+  <button id="open" class="btn">Open Your Surprise ❤️</button>
+  <button id="env" class="env" hidden aria-label="Open the envelope"><i></i></button>
+</section>
+
+<main hidden>
+  <section><article id="letter" aria-label="Love letter"></article></section>
+  <section><h2>Reasons why I love you</h2><button id="heart" aria-label="Show a reason">♥</button><p id="reason" class="hand" aria-live="polite">Tap the heart</p></section>
+  <section><h2 id="cdTitle">Until 2027</h2><div id="count"></div></section>
+  <section><button id="ask" class="btn">Do you know how special you are to me?</button><p id="said" class="hand" aria-live="polite"></p>
+    <div id="question" hidden><h2>Will you make more beautiful memories with me in 2027?</h2><button class="btn yes">YES ❤️</button> <button class="btn yes">Of course YES! 🥰</button></div></section>
+  <section id="end"><p class="hand"></p></section>
+</main>
+
+<div id="player" hidden><button id="play" aria-label="Play or pause music">❚❚</button><input id="vol" type="range" min="0" max="1" step=".05" value=".5" aria-label="Volume"></div>
 <script>
-fetch("PASTE_IN_SCOPE_TEST_ENDPOINT_HERE", {
-    method: "GET",
-    credentials: "include"
-})
-.then(async response => {
-    const body = await response.text();
+// Edit everything personal here.
+const CONFIG = {
+  herName: "",                      // e.g. "Amara"
+  yourName: "",                     // signs the letter
+  music: "music/song.mp3",          // if missing, a soft built-in melody plays
+  letter: `My Love,
 
-    document.getElementById("result").textContent =
-        "HTTP status: " + response.status +
-        "\nResponse readable: yes" +
-        "\nResponse length: " + body.length;
-})
-.catch(error => {
-    document.getElementById("result").textContent =
-        "Cross-origin read failed: " + error;
+Another year is beginning, and I just want to remind you how special you are to me.
+
+Thank you for being part of my life, for your beautiful smile, and for all the little things that make you different from everyone else.
+
+I don't know what the future holds, but I hope it brings us more laughter, beautiful memories, endless conversations and countless reasons to smile.
+
+I don't need a perfect year. I just want another year with you.
+
+Happy New Year 2027, my favourite person. ❤️`,
+  reasons: ["Your smile changes my whole day.","You listen, even to my silly stories.","Your laugh is my favourite sound.","You make ordinary days feel special.","You are kind when nobody is watching.","You believe in me.","Talking to you never gets old.","You feel like home.","The way you say my name.","You make me want to be better.","Your honesty.","How you care about people.","Your little habits.","You stay when days are hard.","Your eyes when you're excited.","You make me laugh at myself.","Your strength.","Your soft heart.","You remember the small things.","I can be myself with you.","Your good morning messages.","The way you dream.","Your stubbornness (yes, even that).","You calm my mind.","Your hugs, even the ones I'm still waiting for.","You celebrate my wins.","Your beautiful mind.","You forgive gently.","Every memory is better with you in it.","You are you, and that is enough."],
+  special: ["More than any message can say.","You are the person I want to tell everything.","On my best days and my worst, I think of you."],
+  ending: "New Year, New Memories, Same Person I Want Beside Me.\n\nI choose you today, tomorrow and every year after.\n\nHappy New Year, My Love. ❤️"
+};
+</script>
+<script>
+const $ = s => document.querySelector(s);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+/* ---- sky: stars, petals, hearts, fireworks ---- */
+const cv = $('#sky'), c = cv.getContext('2d');
+let W, H, sparks = [], showUntil = 0;
+const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+size(); addEventListener('resize', size);
+const stars = Array.from({length: 70}, () => [Math.random(), Math.random(), rnd(.5, 1.8)]);
+const drift = Array.from({length: 18}, (_, i) => ({x: Math.random(), y: Math.random(), v: rnd(.0004, .0012), heart: i % 3 === 0}));
+function burst(x = rnd(.15, .85) * W, y = rnd(.1, .5) * H) {
+  if (calm) return;
+  const color = `hsl(${[340, 38, 285][Math.random() * 3 | 0]} 90% 70%)`;
+  for (let i = 0; i < 46; i++) { const a = i / 46 * 6.283, s = rnd(1, 4);
+    sparks.push({x, y, dx: Math.cos(a) * s, dy: Math.sin(a) * s, life: 1, color}); }
+}
+const fireworks = ms => { showUntil = Date.now() + ms; burst(); };
+function draw(t) {
+  c.clearRect(0, 0, W, H);
+  c.fillStyle = '#fff';
+  stars.forEach(([x, y, r], i) => { c.globalAlpha = calm ? .7 : .4 + .5 * Math.abs(Math.sin(t / 900 + i)); c.fillRect(x * W, y * H, r, r); });
+  c.globalAlpha = .55; c.fillStyle = '#f28ba8';
+  if (!calm) drift.forEach((p, i) => {
+    p.y += p.heart ? -p.v : p.v; if (p.y > 1.05) p.y = -.05; if (p.y < -.05) p.y = 1.05;
+    const x = p.x * W + Math.sin(t / 1200 + i) * 24, y = p.y * H;
+    if (p.heart) { c.font = '18px serif'; c.fillText('♥', x, y); }
+    else { c.beginPath(); c.ellipse(x, y, 7, 4, t / 800 + i, 0, 6.283); c.fill(); }
+  });
+  if (Date.now() < showUntil && Math.random() < .04) burst();
+  sparks = sparks.filter(s => (s.life -= .014) > 0);
+  sparks.forEach(s => { s.x += s.dx; s.y += s.dy; s.dy += .03; c.globalAlpha = s.life; c.fillStyle = s.color; c.fillRect(s.x, s.y, 3, 3); });
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+setInterval(() => { if (!$('#intro').hidden && !document.hidden) burst(); }, 3500);
+
+/* ---- music: your file, or a generated music box ---- */
+const song = new Audio(CONFIG.music); song.loop = true;
+let ac, gain, timer, playing = false, useSynth = false, n = 0;
+const notes = [523, 659, 784, 659, 440, 523, 659, 523, 349, 440, 523, 440, 392, 494, 587, 494];
+function note() {
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+  o.frequency.value = notes[n++ % notes.length];
+  g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.001, t + 1.6);
+  o.connect(g).connect(gain); o.start(); o.stop(t + 1.6);
+}
+function synth() {
+  if (!playing) return;
+  useSynth = true; ac.resume(); clearInterval(timer); timer = setInterval(note, 550);
+}
+function setMusic(on) {
+  playing = on; $('#play').textContent = on ? '❚❚' : '▶';
+  if (!on) { song.pause(); clearInterval(timer); return; }
+  if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); gain = ac.createGain(); gain.gain.value = $('#vol').value; gain.connect(ac.destination); }
+  song.volume = $('#vol').value; // iPhone uses the hardware volume buttons for MP3s
+  useSynth ? synth() : song.play().catch(synth);
+}
+$('#play').onclick = () => setMusic(!playing);
+$('#vol').oninput = e => { song.volume = e.target.value; if (gain) gain.gain.value = e.target.value; };
+
+/* ---- opening and letter ---- */
+$('#open').onclick = () => { $('#open').hidden = true; $('#env').hidden = false; $('#player').hidden = false; setMusic(true); fireworks(2000); };
+$('#env').onclick = () => {
+  $('#env').classList.add('go'); $('#env').disabled = true;
+  setTimeout(() => { $('#intro').hidden = true; $('main').hidden = false; scrollTo(0, 0); type(); }, 1000);
+};
+function type() {
+  let text = CONFIG.letter;
+  if (CONFIG.herName) text = text.replace('My Love,', `My Love, ${CONFIG.herName},`);
+  if (CONFIG.yourName) text += `\n\nForever yours,\n${CONFIG.yourName}`;
+  const chars = [...text], el = $('#letter'); let i = 0;
+  const id = setInterval(() => { el.textContent = chars.slice(0, ++i).join(''); if (i >= chars.length) clearInterval(id); }, calm ? 0 : 35);
+  el.onclick = () => { i = chars.length; }; // tap to skip
+}
+
+/* ---- reasons: shuffled, no repeats until all seen ---- */
+let deck = [];
+$('#heart').onclick = e => {
+  if (!deck.length) { deck = [...CONFIG.reasons]; for (let i = deck.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [deck[i], deck[j]] = [deck[j], deck[i]]; } }
+  $('#reason').textContent = deck.pop(); burst(e.clientX || W / 2, e.clientY || H / 2);
+};
+
+/* ---- countdown to midnight on her device's clock ---- */
+const target = new Date(2027, 0, 1).getTime();
+$('#count').innerHTML = ['days', 'hours', 'minutes', 'seconds'].map(u => `<div><b></b>${u}</div>`).join('');
+let done = false;
+function tick() {
+  let s = Math.max(0, Math.ceil((target - Date.now()) / 1000));
+  if (!s && !done) { done = true; $('#cdTitle').textContent = 'Happy New Year 2027, my love ❤️'; fireworks(15000); }
+  [s / 86400 | 0, s / 3600 % 24 | 0, s / 60 % 60 | 0, s % 60].forEach((v, i) => {
+    const b = document.querySelectorAll('#count b')[i], t = String(v).padStart(2, '0');
+    if (b.textContent !== t) { b.textContent = t; b.classList.remove('tick'); void b.offsetWidth; b.classList.add('tick'); }
+  });
+}
+// start once the site is opened, so the midnight fireworks aren't missed
+setInterval(() => { if (!$('main').hidden) tick(); }, 250);
+
+/* ---- surprise and finale ---- */
+$('#ask').onclick = () => {
+  $('#ask').hidden = true;
+  CONFIG.special.forEach((m, i) => setTimeout(() => { $('#said').textContent = m; burst(); }, i * 2800));
+  setTimeout(() => { $('#question').hidden = false; }, CONFIG.special.length * 2800);
+};
+document.querySelectorAll('.yes').forEach(b => b.onclick = () => {
+  $('#said').textContent = 'You just made my whole year. ❤️'; fireworks(6000);
+  $('#said').scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'center'});
 });
+new IntersectionObserver(([e]) => {
+  if (!e.isIntersecting) return;
+  $('#end p').textContent = CONFIG.ending; fireworks(12000);
+}, {threshold: .5}).observe($('#end'));
 </script>
 </body>
 </html>
